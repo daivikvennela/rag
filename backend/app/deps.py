@@ -119,3 +119,6 @@ def get_corpus_span() -> tuple[str | None, str | None]:
         return str(dates.min().date()), str(dates.max().date())
     except Exception:
         return None, None
+
+# Serialize index readers and live-news writes within this API process.
+index_lock = threading.RLock()

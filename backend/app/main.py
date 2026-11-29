@@ -13,7 +13,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import config, deps
-from .routers import search
+from .routers import news, search
 
 logger = logging.getLogger("finnews")
 
@@ -46,6 +46,7 @@ app.add_middleware(
 )
 
 app.include_router(search.router)
+app.include_router(news.router)
 
 
 @app.get("/")

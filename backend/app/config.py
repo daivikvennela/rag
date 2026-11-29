@@ -10,9 +10,14 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 # Repo-relative paths -------------------------------------------------------
 # config.py lives at backend/app/config.py -> parents[1] == backend/
 BACKEND_DIR = Path(__file__).resolve().parents[1]
+
+# Read backend/.env (if it exists) so secrets like the Finnhub key stay out of git.
+load_dotenv(BACKEND_DIR / ".env")
 
 
 def _env_path(name: str, default: Path) -> Path:
@@ -49,6 +54,15 @@ KAGGLE_DATASET: str = os.getenv(
     "KAGGLE_DATASET", "rdolphin/financial-news-with-ticker-level-sentiment"
 )
 KAGGLE_FILE: str = os.getenv("KAGGLE_FILE", "polygon_news_sample.json")
+
+# Live news (Finnhub) -------------------------------------------------------
+# Free API key from https://finnhub.io. Put it in backend/.env, never in the code.
+FINNHUB_API_KEY: str = os.getenv("FINNHUB_API_KEY", "")
+FINNHUB_SYMBOLS: list[str] = [
+    s.strip().upper()
+    for s in os.getenv("FINNHUB_SYMBOLS", "AAPL,MSFT,NVDA,TSLA,AMZN,GOOGL,META,JPM,XOM").split(",")
+    if s.strip()
+]
 
 # CORS ----------------------------------------------------------------------
 _default_origins = "http://localhost:3000,http://127.0.0.1:3000"

@@ -9,6 +9,7 @@ import { AppTabs } from "@/components/AppTabs";
 import { MethodToggle } from "@/components/MethodToggle";
 import { SearchBar } from "@/components/SearchBar";
 import { ResultsFeed } from "@/components/ResultsFeed";
+import { RefreshNewsButton } from "@/components/RefreshNewsButton";
 
 const SUGGESTIONS = [
   "What news is there about Tesla?",
@@ -138,6 +139,7 @@ function HeroView({
               </button>
             ))}
           </div>
+          <RefreshNewsButton />
         </div>
       </motion.div>
     </motion.section>

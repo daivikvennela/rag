@@ -38,6 +38,10 @@ def health() -> HealthResponse:
 
 @router.post("/search", response_model=SearchResponse)
 def search(req: SearchRequest) -> SearchResponse:
+    with deps.index_lock:
+        return _search_locked(req)
+
+def _search_locked(req: SearchRequest) -> SearchResponse:
     if deps.collection_count() == 0:
         raise HTTPException(
             status_code=503,

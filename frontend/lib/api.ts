@@ -72,3 +72,21 @@ export async function getHealth(): Promise<HealthResponse> {
   if (!res.ok) throw new Error(`Health check failed (${res.status})`);
   return res.json();
 }
+
+// Asks the backend to pull the newest articles from Finnhub into the index.
+export async function refreshNews(): Promise<{ added: number }> {
+  const res = await fetch(`${API_BASE}/news/refresh`, { method: "POST" });
+
+  if (!res.ok) {
+    let detail = `Request failed (${res.status})`;
+    try {
+      const body = await res.json();
+      if (body?.detail) detail = body.detail;
+    } catch {
+      /* ignore parse errors */
+    }
+    throw new Error(detail);
+  }
+
+  return res.json();
+}
